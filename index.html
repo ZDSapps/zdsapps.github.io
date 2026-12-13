@@ -91,8 +91,10 @@
   .c1{background:#cde8f6}.c2{background:#fbd6c4}.c3{background:#d9f0dc}.c4{background:#efe0f7}
   .c5{background:#fde7a6}.c6{background:#2b2233;color:#eadff5}
   .c6 .win{background:radial-gradient(circle at 50% 60%,#3a2c4d 0,#171220 75%);box-shadow:inset 0 0 0 3px rgba(140,190,255,.15)}
-  .c6 .tryme{background:#7fc4ff;color:#171220}
-  .c6 .price{color:#3a6fb0}
+  .c6 .tryme{box-shadow:inset 0 0 0 1.5px rgba(234,223,245,.25)}
+  .c5 .curtain{background:repeating-linear-gradient(90deg,#f2cf6b 0 12px,#e8bd4c 12px 24px)}
+  .c6 .curtain{background:repeating-linear-gradient(90deg,#4a3a5e 0 12px,#3b2d4d 12px 24px);animation-delay:1.5s}
+  .c5 .curtain{animation-delay:.8s}
 
   /* Kafadan raf ikonu */
   .flash{position:relative;width:84%;aspect-ratio:1/1;border-radius:14px;background:#fff;box-shadow:0 5px 0 #e0b94a;display:grid;place-items:center;transform:rotate(-4deg)}
@@ -329,9 +331,9 @@
     <div class="shelf-items">
       <button class="box c5" data-app="kafadan">
         <span class="price" data-t="soon"></span>
-        <div class="win"><div class="flash"><span class="fq">7 × 8</span><span class="fa">56</span><i>⚡</i></div></div>
+        <div class="win"><div class="flash"><span class="fq">7 × 8</span><span class="fa">56</span><i>⚡</i></div><div class="curtain"></div><span class="ribbon" data-t="peek"></span></div>
         <h2>Kafadan!</h2><p data-t="d_kaf"></p>
-        <span class="tryme" data-t="try"></span>
+        <span class="tryme" data-t="try2"></span>
       </button>
       <button class="box c6" data-app="hordefall">
         <span class="price" data-t="soon"></span>
@@ -341,9 +343,9 @@
             <path fill="#bdb3a2" d="M2 6h1v1h1v1H3V7H2zM9 7h1v-1h1v1h-1v1H9zM4 10h4v-1h-4z"/>
             <rect class="eye" x="3" y="4" width="2" height="2"/><rect class="eye" x="7" y="4" width="2" height="2"/>
             <path fill="#171220" d="M5.5 7h1v1h-1zM4 9h1v1H4zM6 9h1v1H6zM8 9h-1v1h1z"/>
-          </svg></div>
+          </svg><div class="curtain"></div><span class="ribbon" data-t="peek"></span></div>
         <h2>Hordefall</h2><p data-t="d_hor"></p>
-        <span class="tryme" data-t="try"></span>
+        <span class="tryme" data-t="try2"></span>
       </button>
     </div>
     <div class="plank"></div>
