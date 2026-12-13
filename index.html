@@ -89,6 +89,29 @@
     padding:0 10px 0 14px;border-radius:4px 8px 8px 4px;transform:rotate(8deg);box-shadow:0 2px 4px rgba(0,0,0,.15);color:var(--pink-d);z-index:3}
   .price:before{content:"";position:absolute;left:5px;top:50%;width:5px;height:5px;border-radius:50%;background:var(--cream);transform:translateY(-50%);box-shadow:inset 0 0 0 1px #ccb}
   .c1{background:#cde8f6}.c2{background:#fbd6c4}.c3{background:#d9f0dc}.c4{background:#efe0f7}
+  .c5{background:#fde7a6}.c6{background:#2b2233;color:#eadff5}
+  .c6 .win{background:radial-gradient(circle at 50% 60%,#3a2c4d 0,#171220 75%);box-shadow:inset 0 0 0 3px rgba(140,190,255,.15)}
+  .c6 .tryme{background:#7fc4ff;color:#171220}
+  .c6 .price{color:#3a6fb0}
+
+  /* Kafadan raf ikonu */
+  .flash{position:relative;width:84%;aspect-ratio:1/1;border-radius:14px;background:#fff;box-shadow:0 5px 0 #e0b94a;display:grid;place-items:center;transform:rotate(-4deg)}
+  .flash span{grid-area:1/1;font-weight:700;font-size:30px;color:#3b2a1e;letter-spacing:1px}
+  .flash .fq{animation:fq 3.2s infinite}.flash .fa{color:#e5577a;font-size:44px;opacity:0;animation:fa 3.2s infinite}
+  @keyframes fq{0%,45%{opacity:1;transform:none}55%,92%{opacity:0;transform:translateY(-10px)}100%{opacity:1}}
+  @keyframes fa{0%,48%{opacity:0;transform:scale(.4)}58%{opacity:1;transform:scale(1.15)}64%,90%{opacity:1;transform:none}100%{opacity:0}}
+  .flash i{position:absolute;right:-8px;top:-10px;font-style:normal;font-size:24px;animation:zap 3.2s infinite}
+  @keyframes zap{0%,50%{transform:scale(0) rotate(-30deg)}60%{transform:scale(1.2) rotate(10deg)}70%,92%{transform:scale(1)}100%{transform:scale(0)}}
+
+  /* Hordefall raf ikonu */
+  .skull{width:62%;image-rendering:pixelated;animation:hover 3s ease-in-out infinite;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
+  .skull .eye{animation:glow 2.2s ease-in-out infinite}
+  @keyframes glow{0%,100%{fill:#5fb4ff;filter:drop-shadow(0 0 1px #5fb4ff)}50%{fill:#c8ecff;filter:drop-shadow(0 0 3px #8fd0ff)}}
+  @keyframes hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .embers{position:absolute;inset:0;pointer-events:none}
+  .embers b{position:absolute;bottom:-6px;width:3px;height:3px;background:#7fc4ff;border-radius:1px;opacity:0;animation:ember 3.6s linear infinite}
+  .embers b:nth-child(1){left:22%}.embers b:nth-child(2){left:48%;animation-delay:1.1s}.embers b:nth-child(3){left:72%;animation-delay:2.2s}.embers b:nth-child(4){left:35%;animation-delay:2.8s}
+  @keyframes ember{0%{opacity:0;transform:none}15%{opacity:.9}100%{opacity:0;transform:translate(8px,-120px)}}
 
   /* raf ikonları */
   .grid{display:grid;grid-template-columns:repeat(4,22px);gap:3px}
@@ -193,6 +216,21 @@
   .opts button.sel{outline:3px solid var(--plum)}
   .opts .sw{width:28px;height:28px;border-radius:50%}
 
+  /* Kafadan demo */
+  .kbar{height:8px;border-radius:4px;background:#eee2d0;overflow:hidden;margin-bottom:12px}
+  .kbar i{display:block;height:100%;background:linear-gradient(90deg,#f2c35b,#e5577a);transition:width .25s linear}
+  .kq{text-align:center;font-weight:700;font-size:40px;margin:6px 0 14px;letter-spacing:1px}
+  .kopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .kopts button{background:#fff;border-radius:12px;padding:12px 6px;font-weight:700;font-size:22px;box-shadow:0 4px 0 #e0b94a}
+  .kopts button.ok{background:#bfe8c9;box-shadow:0 4px 0 #6fb984}.kopts button.bad{background:#f7c6d1;box-shadow:0 4px 0 #d88398;animation:shake .4s}
+  .ktip{margin-top:10px;background:#fff6d6;border-radius:10px;padding:8px 10px;font-size:13.5px;text-align:center;min-height:38px}
+  .ktop{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:6px}
+
+  /* Hordefall demo */
+  #hcv{width:100%;aspect-ratio:1/1;display:block;border-radius:10px;background:#171220;image-rendering:pixelated;touch-action:none;cursor:crosshair}
+  .hhud{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:6px;color:#eadff5}
+  .acts:has(.ghost+.ghost) .play{flex-basis:100%}
+
   /* konfeti */
   .cf{position:fixed;width:9px;height:12px;pointer-events:none;z-index:99;border-radius:2px;animation:cf 1.3s ease-in forwards}
   @keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
@@ -287,6 +325,30 @@
     <div class="plank"><span class="candle"></span></div>
   </section>
 
+  <section class="shelf">
+    <div class="shelf-items">
+      <button class="box c5" data-app="kafadan">
+        <span class="price" data-t="soon"></span>
+        <div class="win"><div class="flash"><span class="fq">7 × 8</span><span class="fa">56</span><i>⚡</i></div></div>
+        <h2>Kafadan!</h2><p data-t="d_kaf"></p>
+        <span class="tryme" data-t="try"></span>
+      </button>
+      <button class="box c6" data-app="hordefall">
+        <span class="price" data-t="soon"></span>
+        <div class="win"><div class="embers"><b></b><b></b><b></b><b></b></div>
+          <svg class="skull" viewBox="0 0 12 12" shape-rendering="crispEdges">
+            <path fill="#e9e3d6" d="M3 1h6v1h1v1h1v4h-1v1H9v2H3V8H2V7H1V3h1V2h1z"/>
+            <path fill="#bdb3a2" d="M2 6h1v1h1v1H3V7H2zM9 7h1v-1h1v1h-1v1H9zM4 10h4v-1h-4z"/>
+            <rect class="eye" x="3" y="4" width="2" height="2"/><rect class="eye" x="7" y="4" width="2" height="2"/>
+            <path fill="#171220" d="M5.5 7h1v1h-1zM4 9h1v1H4zM6 9h1v1H6zM8 9h-1v1h1z"/>
+          </svg></div>
+        <h2>Hordefall</h2><p data-t="d_hor"></p>
+        <span class="tryme" data-t="try"></span>
+      </button>
+    </div>
+    <div class="plank"></div>
+  </section>
+
   <div class="counter">
     <span class="bell">🛎️</span><br>
     <span data-t="contact"></span><br>
@@ -298,7 +360,7 @@
 
   <p class="hint" data-t="hint"></p>
   <footer>
-    <span data-t="privacy"></span>: <a href="gizlilik.html">Çengelle</a> · <a href="kavis.html">Kavis</a> · <a href="islami_tabu.html" data-t="n_tabu"></a> · <a href="findik_koyu.html" data-t="n_fin"></a> · <a href="kafadan.html">Kafadan!</a><br>
+    <span data-t="privacy"></span>: <a href="gizlilik.html">Çengelle</a> · <a href="kavis.html">Kavis</a> · <a href="islami_tabu.html" data-t="n_tabu"></a> · <a href="findik_koyu.html" data-t="n_fin"></a> · <a href="kafadan.html">Kafadan!</a> · <a href="hordefall.html">Hordefall</a><br>
     © 2026 ZDS Apps
   </footer>
 </div>
@@ -329,8 +391,11 @@ const T={
    cen_sub:"Türkçe ipucunu oku, harfleri dizerek İngilizcesini bul.",cen_ok:"Harika! 🎉",cen_bad:"Olmadı, bir daha dene",cen_done:"4/4! Asıl oyunda yüzlerce bulmaca seni bekliyor 🧩",
    kav_sub:"Parmağınla çizgi çiz, sonra topu bırak. Topu pembe kutuya ulaştır!",drop:"Topu bırak",clear:"Temizle",kav_win:"Tam isabet! 🎯",kav_miss:"Kaçtı! Çizgini değiştirip yeniden dene",kav_ink:"Mürekkep",
    tab_sub:"Yanındaki kişiye kelimeyi anlat — ama üstü çizili kelimeleri söylemek yasak!",ok:"Doğru",pas:"Pas",no:"Tabu!",score:"Puan",tab_end:"Süre bitti! Puanın:",again:"Tekrar",
-   fin_sub:"Yakında Google Play'de! Şimdiden fındık dostunu giydir:",notify:"Çıkınca haber ver 🔔",notifySub:"Fındık Köyü çıkınca haber ver",
-   notifyBody:"Merhaba! Fındık Köyü yayınlanınca bana haber verir misiniz?"},
+   fin_sub:"Yakında Google Play'de! Şimdiden fındık dostunu giydir:",notify:"Çıkınca haber ver 🔔",notifySub:"{n} çıkınca haber ver",
+   notifyBody:"Merhaba! {n} yayınlanınca bana haber verir misiniz?",
+   d_kaf:"Zihinden matematik, seviye seviye",d_hor:"Bitmeyen orduya karşı hayatta kal",web:"Web'de dene",
+   kaf_sub:"Kâğıt kalem yok! 5 soruyu kafadan çöz, her sorudan sonra kısa yolu gör.",kaf_end:"Asıl uygulamada seviye seviye, kuralıyla birlikte ilerle 🥷",kaf_ok:"Kafadan! ⚡",kaf_t:"Süre",
+   hor_sub:"Parmağını kaydır ya da sürükle, kahraman ona doğru yürür. Saldırı otomatik — sadece hayatta kal.",hor_end:"Düştün! Hayatta kaldığın süre:",hor_kills:"düşman",hor_go:"Başla ⚔️"},
  en:{open:"OPEN",closed:"CLOSED",tag:"Small studio, big ideas",
    intro:"Pick a box from the shelf, <b>open it and try</b> 👇<br>Like it? Get it on Google Play.",
    introN:"The shop is closed, but the door is ajar 🕯️<br>Pick a box and <b>try it quietly</b>.",
@@ -342,8 +407,11 @@ const T={
    cen_sub:"Read the clue and spell the English word with the tiles.",cen_ok:"Great! 🎉",cen_bad:"Not quite, try again",cen_done:"4/4! Hundreds more puzzles wait in the game 🧩",
    kav_sub:"Draw a line with your finger, then drop the ball. Get it into the pink box!",drop:"Drop the ball",clear:"Clear",kav_win:"Bullseye! 🎯",kav_miss:"Missed! Change your line and try again",kav_ink:"Ink",
    tab_sub:"Describe the word to a friend — but you can't say the crossed-out words!",ok:"Correct",pas:"Pass",no:"Taboo!",score:"Score",tab_end:"Time's up! Your score:",again:"Again",
-   fin_sub:"Coming soon to Google Play! Dress up your hazelnut friend:",notify:"Notify me 🔔",notifySub:"Notify me when Hazel Village launches",
-   notifyBody:"Hi! Could you let me know when Hazel Village is released?"}
+   fin_sub:"Coming soon to Google Play! Dress up your hazelnut friend:",notify:"Notify me 🔔",notifySub:"Notify me when {n} launches",
+   notifyBody:"Hi! Could you let me know when {n} is released?",
+   d_kaf:"Mental math, level by level",d_hor:"Survive the endless horde",web:"Try on web",
+   kaf_sub:"No pen, no paper! Solve 5 questions in your head and see the shortcut after each.",kaf_end:"In the app, go level by level with a rule card for each 🥷",kaf_ok:"Nailed it! ⚡",kaf_t:"Time",
+   hor_sub:"Swipe or drag — your hero walks toward your finger. Attacks are automatic — just survive.",hor_end:"You fell! Time survived:",hor_kills:"foes",hor_go:"Start ⚔️"}
 };
 let lang=(navigator.language||"tr").toLowerCase().startsWith("tr")?"tr":"en";
 try{const s=localStorage.getItem("zds_lang");if(s)lang=s}catch(e){}
@@ -423,14 +491,18 @@ const APPS={
   cengelle:{color:"#cde8f6",lid:"#a9cbe0",id:"com.zdsapps.wordbloom",pol:"gizlilik.html",name:()=>"Çengelle",sub:()=>t("cen_sub"),demo:demoCen},
   kavis:{color:"#fbd6c4",lid:"#eab39a",id:"com.zdsapps.kavis",pol:"kavis.html",name:()=>"Kavis",sub:()=>t("kav_sub"),demo:demoKavis},
   tabu:{color:"#d9f0dc",lid:"#a6d3ad",id:"com.zsapps.islamitabu",pol:"islami_tabu.html",name:()=>t("n_tabu"),sub:()=>t("tab_sub"),demo:demoTabu},
-  findik:{color:"#efe0f7",lid:"#cdb3e3",pol:"findik_koyu.html",name:()=>t("n_fin"),sub:()=>t("fin_sub"),demo:demoFin}
+  findik:{color:"#efe0f7",lid:"#cdb3e3",pol:"findik_koyu.html",name:()=>t("n_fin"),sub:()=>t("fin_sub"),demo:demoFin},
+  kafadan:{color:"#fde7a6",lid:"#e8c66b",pol:"kafadan.html",web:"https://kafadan.web.app",name:()=>"Kafadan!",sub:()=>t("kaf_sub"),demo:demoKaf},
+  hordefall:{color:"#2b2233",ink:"#eadff5",lid:"#3e3150",pol:"hordefall.html",name:()=>"Hordefall",sub:()=>t("hor_sub"),demo:demoHor}
 };
 let cur=null,cleanup=null;
 function openApp(key,refresh){
   const a=APPS[key];cur=key;if(cleanup){cleanup();cleanup=null}
-  $("inside").style.background=a.color;$("lid").style.background=a.lid;
+  $("inside").style.background=a.color;$("inside").style.color=a.ink||"#3b2a1e";$("lid").style.background=a.lid;
+  const nm=a.name().replace(/<[^>]*>/g,"");
   let acts=a.id?`<a class="play" href="${playLink(a.id)}" rel="noopener">${GP}${t("gp")}</a>`
-    :`<a class="play" href="mailto:iletisim.zdsapps@gmail.com?subject=${encodeURIComponent(t("notifySub"))}&body=${encodeURIComponent(t("notifyBody"))}">${t("notify")}</a>`;
+    :`<a class="play" href="mailto:iletisim.zdsapps@gmail.com?subject=${encodeURIComponent(t("notifySub").replace("{n}",nm))}&body=${encodeURIComponent(t("notifyBody").replace("{n}",nm))}">${t("notify")}</a>`;
+  if(a.web)acts+=`<a class="ghost" href="${a.web}" target="_blank" rel="noopener">${t("web")}</a>`;
   if(a.pol)acts+=`<a class="ghost" href="${a.pol}">${t("pol")}</a>`;
   $("content").innerHTML=`<h3>${a.name()}</h3><div class="sub">${a.sub()}</div><div class="stage" id="stage"></div><div class="acts">${acts}</div>`;
   cleanup=a.demo($("stage"))||null;
@@ -562,6 +634,84 @@ function demoFin(st){
   st.querySelectorAll("#ho button").forEach(b=>b.onclick=()=>{hi=+b.dataset.i;upd()});
   st.querySelectorAll("#so button").forEach(b=>b.onclick=()=>{si=+b.dataset.i;upd()});
   nut.style.transformOrigin="50% 90%";upd();
+}
+
+/* ---------- Kafadan demo ---------- */
+function demoKaf(st){
+  const TR=lang==="tr";
+  const POOL=[
+    ["9 × 7",63,[56,63,72,61],TR?"×9 kısa yolu: 10 katı eksi kendisi → 70 − 7 = <b>63</b>":"×9 shortcut: ten times minus itself → 70 − 7 = <b>63</b>"],
+    ["47 + 38",85,[85,75,84,95],TR?"38'i 40 yap, 2 geri gel → 47 + 40 − 2 = <b>85</b>":"Round 38 to 40, step back 2 → 47 + 40 − 2 = <b>85</b>"],
+    ["25 × 4",100,[100,80,90,125],TR?"25 × 4 = <b>100</b>. Bunu ezberle, çok işine yarar!":"25 × 4 = <b>100</b>. Know it by heart!"],
+    ["−5 + 3",-2,[-2,2,-8,8],TR?"Büyükten küçüğü çıkar (5 − 3), büyüğün işaretini al → <b>−2</b>":"Subtract (5 − 3), keep the bigger one's sign → <b>−2</b>"],
+    ["√81",9,[9,8,7,81],TR?"Hangi sayının karesi 81? 9 × 9 = 81 → <b>9</b>":"Which number squared is 81? 9 × 9 = 81 → <b>9</b>"],
+    ["56 ÷ 7",8,[8,7,9,6],TR?"Bölmeyi tersten düşün: 7 × <b>8</b> = 56":"Think backwards: 7 × <b>8</b> = 56"],
+    ["6 × 8",48,[48,42,54,46],TR?"×6 kısa yolu: 5 katı + 1 tane daha → 40 + 8 = <b>48</b>":"×6 shortcut: five times plus one more → 40 + 8 = <b>48</b>"],
+    ["2⁵",32,[32,10,25,16],TR?"İkiye katla: 2, 4, 8, 16, <b>32</b>":"Keep doubling: 2, 4, 8, 16, <b>32</b>"],
+    ["82 − 39",43,[43,53,41,47],TR?"39'u 40 yap, 1 geri ekle → 82 − 40 + 1 = <b>43</b>":"Make 39 a 40, add 1 back → 82 − 40 + 1 = <b>43</b>"]
+  ];
+  const Q=shuffle(POOL.slice()).slice(0,5);let r=0,sc=0,left=30,iv=null,busy=false;
+  const fmt=n=>n<0?"−"+(-n):""+n;
+  function bar(){const b=st.querySelector(".kbar i");if(b)b.style.width=(left/30*100)+"%";const tt=st.querySelector("#kt");if(tt)tt.textContent=left}
+  function end(){clearInterval(iv);iv=null;
+    st.innerHTML=`<div class="clue" style="padding:28px 0 10px"><b>${sc}/5</b>${sc>=4?t("kaf_ok"):""}</div><div class="ktip">${t("kaf_end")}</div><div class="row"><button class="mini" id="kag">${t("again")}</button></div>`;
+    st.querySelector("#kag").onclick=()=>{r=0;sc=0;left=30;start()};
+    if(sc>=4){const b=st.getBoundingClientRect();confetti(b.left+b.width/2,b.top+40)}}
+  function show(){
+    const [q,ans,op,tip]=Q[r];busy=false;
+    st.innerHTML=`<div class="ktop"><span>${r+1}/5 · ⭐ ${sc}</span><span>⏱ ${t("kaf_t")}: <span id="kt">${left}</span></span></div><div class="kbar"><i></i></div>
+      <div class="kq">${q} = ?</div><div class="kopts">${shuffle(op.slice()).map(v=>`<button data-v="${v}">${fmt(v)}</button>`).join("")}</div><div class="ktip"></div>`;
+    bar();
+    st.querySelectorAll(".kopts button").forEach(b=>b.onclick=()=>{if(busy)return;busy=true;
+      const ok=+b.dataset.v===ans;if(ok)sc++;b.classList.add(ok?"ok":"bad");
+      if(!ok)st.querySelector(`.kopts button[data-v="${ans}"]`).classList.add("ok");
+      st.querySelector(".ktip").innerHTML="🧠 "+tip;
+      setTimeout(()=>{r++;if(r<5&&left>0)show();else end()},ok?1300:2200)});
+  }
+  function start(){clearInterval(iv);iv=setInterval(()=>{left=Math.max(0,left-1);bar();if(left<=0&&!busy)end()},1000);show()}
+  start();
+  return()=>clearInterval(iv);
+}
+
+/* ---------- Hordefall demo ---------- */
+function demoHor(st){
+  const W=96;let raf=0,run=false;st.style.background="#211a2b";
+  st.innerHTML=`<div class="hhud"><span id="hhp">❤️❤️❤️</span><span id="hti">0.0s · 0 ${t("hor_kills")}</span></div><canvas id="hcv" width="${W}" height="${W}"></canvas>
+    <div class="row"><button class="mini" id="hgo">${t("hor_go")}</button></div>`;
+  const cv=st.querySelector("#hcv"),c=cv.getContext("2d");
+  const SK=["01110","11111","10101","11111","01010"],HE=["00110","00110","01111","10110","00110","01001"];
+  const spr=(m,x,y,col,eye)=>{for(let j=0;j<m.length;j++)for(let i=0;i<m[j].length;i++)if(m[j][i]==="1"){c.fillStyle=col;c.fillRect(Math.round(x)+i-2,Math.round(y)+j-2,1,1)}
+    if(eye){c.fillStyle=eye;c.fillRect(Math.round(x)-1,Math.round(y)-0,1,1);c.fillRect(Math.round(x)+1,Math.round(y),1,1)}};
+  let P,E,B,T0,last,shot,spawn,kills,hp,inv,tx,ty;
+  function reset(){P={x:W/2,y:W/2};E=[];B=[];kills=0;hp=3;inv=0;shot=0;spawn=0;tx=P.x;ty=P.y;T0=performance.now();last=T0}
+  function pt(e){const r=cv.getBoundingClientRect(),p=e.touches?e.touches[0]:e;tx=(p.clientX-r.left)/r.width*W;ty=(p.clientY-r.top)/r.height*W}
+  cv.onpointerdown=cv.onpointermove=e=>{if(run&&(e.type==="pointerdown"||e.buttons||e.pointerType!=="mouse"))pt(e)};
+  function floor(){c.fillStyle="#171220";c.fillRect(0,0,W,W);c.fillStyle="#1f1829";for(let y=0;y<W;y+=8)for(let x=(y/8%2)*8;x<W;x+=16)c.fillRect(x,y,8,8)}
+  function step(now){
+    const dt=Math.min(.05,(now-last)/1000);last=now;const time=(now-T0)/1000;
+    const dx=tx-P.x,dy=ty-P.y,d=Math.hypot(dx,dy);if(d>1){P.x+=dx/d*Math.min(d,38*dt);P.y+=dy/d*Math.min(d,38*dt)}
+    spawn-=dt;if(spawn<=0){spawn=Math.max(.18,1-time*.045);const a=Math.random()*Math.PI*2;E.push({x:W/2+Math.cos(a)*62,y:W/2+Math.sin(a)*62,s:12+time*.9+Math.random()*6})}
+    for(const e of E){const ex=P.x-e.x,ey=P.y-e.y,ed=Math.hypot(ex,ey)||1;e.x+=ex/ed*e.s*dt;e.y+=ey/ed*e.s*dt}
+    shot-=dt;if(shot<=0&&E.length){shot=.38;let n=E[0],nd=1e9;for(const e of E){const q=Math.hypot(e.x-P.x,e.y-P.y);if(q<nd){nd=q;n=e}}
+      const a=Math.atan2(n.y-P.y,n.x-P.x);B.push({x:P.x,y:P.y,vx:Math.cos(a)*90,vy:Math.sin(a)*90,l:1})}
+    for(const b of B){b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;for(const e of E)if(!e.dead&&Math.abs(e.x-b.x)<3&&Math.abs(e.y-b.y)<3){e.dead=1;b.l=0;kills++}}
+    inv=Math.max(0,inv-dt);
+    for(const e of E)if(!e.dead&&Math.abs(e.x-P.x)<4&&Math.abs(e.y-P.y)<4){e.dead=1;if(!inv){hp--;inv=1}}
+    E=E.filter(e=>!e.dead);B=B.filter(b=>b.l>0);
+    floor();
+    for(const b of B){c.fillStyle="#bfe6ff";c.fillRect(b.x-1,b.y-1,2,2);c.fillStyle="#5fb4ff";c.fillRect(b.x-b.vx*.02,b.y-b.vy*.02,1,1)}
+    for(const e of E)spr(SK,e.x,e.y,"#e9e3d6","#5fb4ff");
+    if(!(inv>0&&Math.floor(now/80)%2))spr(HE,P.x,P.y,"#f2c35b");
+    st.querySelector("#hhp").textContent="❤️".repeat(Math.max(0,hp))+"🖤".repeat(3-Math.max(0,hp));
+    st.querySelector("#hti").textContent=time.toFixed(1)+"s · "+kills+" "+t("hor_kills");
+    if(hp<=0){run=false;c.fillStyle="rgba(10,6,16,.72)";c.fillRect(0,0,W,W);c.fillStyle="#eadff5";c.font="bold 7px Fredoka,sans-serif";c.textAlign="center";
+      c.fillText(t("hor_end"),W/2,W/2-4);c.fillStyle="#7fc4ff";c.font="bold 13px Fredoka,sans-serif";c.fillText(time.toFixed(1)+"s",W/2,W/2+10);
+      st.querySelector("#hgo").style.visibility="visible";return}
+    raf=requestAnimationFrame(step);
+  }
+  floor();spr(HE,W/2,W/2,"#f2c35b");
+  st.querySelector("#hgo").onclick=()=>{st.querySelector("#hgo").style.visibility="hidden";reset();run=true;cancelAnimationFrame(raf);raf=requestAnimationFrame(step)};
+  return()=>{run=false;cancelAnimationFrame(raf)};
 }
 </script>
 </body>
