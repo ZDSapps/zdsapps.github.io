@@ -210,13 +210,6 @@
   .tbtn.ok{background:#4e9b62;box-shadow:0 4px 0 #346e44}.tbtn.pas{background:#d4a64a;box-shadow:0 4px 0 #9d7a2f}.tbtn.no{background:#c95b73;box-shadow:0 4px 0 #8f3a4d}
   .tbtn:active{transform:translateY(3px);box-shadow:none}
 
-  /* Fındık demo */
-  .nutstage{display:flex;flex-direction:column;align-items:center}
-  #nut{width:170px;height:170px}
-  .opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
-  .opts button{width:40px;height:40px;border-radius:10px;background:#fff;box-shadow:0 3px 0 #e2d4c0;font-size:20px}
-  .opts button.sel{outline:3px solid var(--plum)}
-  .opts .sw{width:28px;height:28px;border-radius:50%}
 
   /* Kafadan demo */
   .kbar{height:8px;border-radius:4px;background:#eee2d0;overflow:hidden;margin-bottom:12px}
@@ -318,10 +311,10 @@
         <span class="tryme" data-t="try"></span>
       </button>
       <button class="box c4" data-app="findik">
-        <span class="price" data-t="soon"></span>
-        <div class="win"><span style="font-size:44px">🌰</span><div class="curtain"></div><span class="ribbon" data-t="peek"></span></div>
+        <span class="price" data-t="free"></span>
+        <div class="win"><svg class="bun" viewBox="0 0 42 42" style="width:62px;height:62px"><path d="M10 16 Q2 2 9 1 Q15 1 15 13Z M32 16 Q40 2 33 1 Q27 1 27 13Z" fill="#f4e5c9" stroke="#d3b78d"/><path d="M11 13 Q6 4 9.5 3.5 Q13 4 13.5 12Z M31 13 Q36 4 32.5 3.5 Q29 4 28.5 12Z" fill="#efb6b0" opacity=".7"/><ellipse cx="21" cy="25" rx="14" ry="12" fill="#f4e5c9" stroke="#d3b78d"/><path d="M7 19 Q21 8 35 19 Q38 22 35 22 Q21 15 7 22 Q4 22 7 19Z" fill="#ecd394" stroke="#c9a45a" stroke-width=".8"/><path d="M10 18.5 Q21 13 32 18.5" stroke="#e98aa6" stroke-width="2" fill="none"/><circle cx="29" cy="16.5" r="1.8" fill="#fff"/><circle cx="31.5" cy="17.5" r="1.4" fill="#e9a3c6"/><circle cx="16" cy="26" r="1.7" fill="#1f1714"/><circle cx="26" cy="26" r="1.7" fill="#1f1714"/><ellipse cx="21" cy="29" rx="1.6" ry="1.1" fill="#d98f92"/><ellipse cx="13" cy="30" rx="2.4" ry="1.4" fill="#f2a3a2" opacity=".6"/><ellipse cx="29" cy="30" rx="2.4" ry="1.4" fill="#f2a3a2" opacity=".6"/></svg></div>
         <h2 data-t="n_fin"></h2><p data-t="d_fin"></p>
-        <span class="tryme" data-t="try2"></span>
+        <span class="tryme" data-t="try"></span>
       </button>
     </div>
     <div class="plank"><span class="candle"></span></div>
@@ -393,7 +386,7 @@ const T={
    cen_sub:"Türkçe ipucunu oku, harfleri dizerek İngilizcesini bul.",cen_ok:"Harika! 🎉",cen_bad:"Olmadı, bir daha dene",cen_done:"4/4! Asıl oyunda yüzlerce bulmaca seni bekliyor 🧩",
    kav_sub:"Parmağınla çizgi çiz, sonra topu bırak. Topu pembe kutuya ulaştır!",drop:"Topu bırak",clear:"Temizle",kav_win:"Tam isabet! 🎯",kav_miss:"Kaçtı! Çizgini değiştirip yeniden dene",kav_ink:"Mürekkep",
    tab_sub:"Yanındaki kişiye kelimeyi anlat — ama üstü çizili kelimeleri söylemek yasak!",ok:"Doğru",pas:"Pas",no:"Tabu!",score:"Puan",tab_end:"Süre bitti! Puanın:",again:"Tekrar",
-   fin_sub:"Yakında Google Play'de! Şimdiden fındık dostunu giydir:",notify:"Çıkınca haber ver 🔔",notifySub:"{n} çıkınca haber ver",
+   fin_sub:"Artık Google Play'de! 🎉 Minik dostunu giydir, ona dokun, fotoğrafını çek:",notify:"Çıkınca haber ver 🔔",notifySub:"{n} çıkınca haber ver",
    notifyBody:"Merhaba! {n} yayınlanınca bana haber verir misiniz?",
    d_kaf:"Zihinden matematik, seviye seviye",d_hor:"Bitmeyen orduya karşı hayatta kal",web:"Web'de dene",
    kaf_sub:"Kâğıt kalem yok! 5 soruyu kafadan çöz, her sorudan sonra kısa yolu gör.",kaf_end:"Asıl uygulamada seviye seviye, kuralıyla birlikte ilerle 🥷",kaf_ok:"Kafadan! ⚡",kaf_t:"Süre",
@@ -409,7 +402,7 @@ const T={
    cen_sub:"Read the clue and spell the English word with the tiles.",cen_ok:"Great! 🎉",cen_bad:"Not quite, try again",cen_done:"4/4! Hundreds more puzzles wait in the game 🧩",
    kav_sub:"Draw a line with your finger, then drop the ball. Get it into the pink box!",drop:"Drop the ball",clear:"Clear",kav_win:"Bullseye! 🎯",kav_miss:"Missed! Change your line and try again",kav_ink:"Ink",
    tab_sub:"Describe the word to a friend — but you can't say the crossed-out words!",ok:"Correct",pas:"Pass",no:"Taboo!",score:"Score",tab_end:"Time's up! Your score:",again:"Again",
-   fin_sub:"Coming soon to Google Play! Dress up your hazelnut friend:",notify:"Notify me 🔔",notifySub:"Notify me when {n} launches",
+   fin_sub:"Now on Google Play! 🎉 Dress up your little friend, tap them, snap a photo:",notify:"Notify me 🔔",notifySub:"Notify me when {n} launches",
    notifyBody:"Hi! Could you let me know when {n} is released?",
    d_kaf:"Mental math, level by level",d_hor:"Survive the endless horde",web:"Try on web",
    kaf_sub:"No pen, no paper! Solve 5 questions in your head and see the shortcut after each.",kaf_end:"In the app, go level by level with a rule card for each 🥷",kaf_ok:"Nailed it! ⚡",kaf_t:"Time",
@@ -493,7 +486,7 @@ const APPS={
   cengelle:{color:"#cde8f6",lid:"#a9cbe0",id:"com.zdsapps.wordbloom",pol:"gizlilik.html",name:()=>"Çengelle",sub:()=>t("cen_sub"),demo:demoCen},
   kavis:{color:"#fbd6c4",lid:"#eab39a",id:"com.zdsapps.kavis",pol:"kavis.html",name:()=>"Kavis",sub:()=>t("kav_sub"),demo:demoKavis},
   tabu:{color:"#d9f0dc",lid:"#a6d3ad",id:"com.zsapps.islamitabu",pol:"islami_tabu.html",name:()=>t("n_tabu"),sub:()=>t("tab_sub"),demo:demoTabu},
-  findik:{color:"#efe0f7",lid:"#cdb3e3",pol:"findik_koyu.html",name:()=>t("n_fin"),sub:()=>t("fin_sub"),demo:demoFin},
+  findik:{color:"#fbeee4",lid:"#e8c3b4",id:"com.findikkoyu.gunluk",pol:"findik_koyu.html",name:()=>t("n_fin"),sub:()=>t("fin_sub"),demo:demoFin},
   kafadan:{color:"#fde7a6",lid:"#e8c66b",pol:"kafadan.html",web:"https://kafadan.web.app",name:()=>"Kafadan!",sub:()=>t("kaf_sub"),demo:demoKaf},
   hordefall:{color:"#2b2233",ink:"#eadff5",lid:"#3e3150",pol:"hordefall.html",name:()=>"Hordefall",sub:()=>t("hor_sub"),demo:demoHor}
 };
@@ -612,30 +605,14 @@ function demoTabu(st){
   return()=>clearInterval(iv);
 }
 
-/* ---------- Fındık Köyü demo (giydir) ---------- */
+/* ---------- Fındık Köyü demo (oyunun gerçek çizimleriyle mini oda) ---------- */
+let fkLoad=null;
 function demoFin(st){
-  const hats=["","🎀","👒","🎩","👑"],scarf=["none","#e98aa6","#7cc8a8","#7fb3e0","#f2c35b"];let hi=2,si=1;
-  st.innerHTML=`<div class="nutstage"><svg id="nut" viewBox="0 0 200 200">
-      <ellipse cx="100" cy="188" rx="52" ry="8" fill="rgba(0,0,0,.08)"/>
-      <path d="M100 40 C150 40 165 95 160 130 C155 170 125 185 100 185 C75 185 45 170 40 130 C35 95 50 40 100 40Z" fill="#c98a4e"/>
-      <path d="M100 40 C150 40 165 95 160 130 C130 120 70 120 40 130 C35 95 50 40 100 40Z" fill="#b87a40" opacity=".5"/>
-      <path d="M55 70 C70 30 130 30 145 70 C130 62 70 62 55 70Z" fill="#7a5230"/>
-      <circle cx="80" cy="118" r="7" fill="#3b2a1e"/><circle cx="120" cy="118" r="7" fill="#3b2a1e"/>
-      <circle cx="82" cy="116" r="2.2" fill="#fff"/><circle cx="122" cy="116" r="2.2" fill="#fff"/>
-      <ellipse cx="68" cy="134" rx="9" ry="5" fill="#f2a3b5" opacity=".7"/><ellipse cx="132" cy="134" rx="9" ry="5" fill="#f2a3b5" opacity=".7"/>
-      <path d="M92 134 Q100 142 108 134" stroke="#3b2a1e" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path id="scarf" d="M52 150 Q100 168 148 150 L150 162 Q100 182 50 162Z"/>
-      <rect id="tail" x="120" y="158" width="14" height="26" rx="5"/>
-      <text id="hat" x="100" y="56" text-anchor="middle" font-size="52"></text></svg>
-    <div class="opts" id="ho">${hats.map((h,i)=>`<button data-i="${i}">${h||"∅"}</button>`).join("")}</div>
-    <div class="opts" id="so">${scarf.map((c,i)=>`<button data-i="${i}"><span class="sw" style="display:inline-block;background:${c==="none"?"repeating-linear-gradient(45deg,#ddd 0 3px,#fff 3px 6px)":c}"></span></button>`).join("")}</div></div>`;
-  const nut=st.querySelector("#nut");
-  function upd(){nut.querySelector("#hat").textContent=hats[hi];const c=scarf[si];["#scarf","#tail"].forEach(q=>{const e=nut.querySelector(q);e.setAttribute("fill",c==="none"?"transparent":c)});
-    st.querySelectorAll("#ho button").forEach((b,i)=>b.classList.toggle("sel",i===hi));st.querySelectorAll("#so button").forEach((b,i)=>b.classList.toggle("sel",i===si));
-    nut.animate([{transform:"translateY(0)"},{transform:"translateY(-8px) rotate(-3deg)"},{transform:"translateY(0)"}],{duration:300})}
-  st.querySelectorAll("#ho button").forEach(b=>b.onclick=()=>{hi=+b.dataset.i;upd()});
-  st.querySelectorAll("#so button").forEach(b=>b.onclick=()=>{si=+b.dataset.i;upd()});
-  nut.style.transformOrigin="50% 90%";upd();
+  let dead=false,stop=null;
+  st.innerHTML='<div style="text-align:center;padding:60px 0;font-size:40px">🌰</div>';
+  fkLoad=fkLoad||new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="findik-demo.js?v=1";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+  fkLoad.then(()=>{if(!dead)stop=window.FKDemo(st,{lang,night,confetti})}).catch(()=>{fkLoad=null;st.innerHTML='<p style="text-align:center;padding:30px 0">🌰</p>'});
+  return()=>{dead=true;if(stop)stop()};
 }
 
 /* ---------- Kafadan demo ---------- */
